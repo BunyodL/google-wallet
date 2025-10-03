@@ -4,7 +4,7 @@ import bodyParser from "body-parser";
 const app = express();
 
 import { createEventPassClass } from "./create-event-pass.js";
-import { createEventPassObject } from "./create-event-pass-object.js";
+import { buildEventPassSaveUrl } from "./build-event-pass-save-url.js";
 
 // --------------------------- EXPRESS ROUTES ---------------------------
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -13,7 +13,7 @@ app.use(express.static("public"));
 app.post("/", async (req, res) => {
   try {
     await createEventPassClass();
-    const saveUrl = await createEventPassObject(req.body.email);
+    const saveUrl = buildEventPassSaveUrl(req.body.email);
     res.send(
       `<a href='${saveUrl}' target="_blank"><img src='wallet-button.png'></a>`,
     );

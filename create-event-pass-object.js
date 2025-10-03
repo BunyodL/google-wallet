@@ -1,16 +1,14 @@
 import { generateObjectId } from "./utils/generate-object-id.js";
-import { createJWT } from "./utils/create-jwt.js";
-import { getCredentials } from "./utils/credentials.js";
 import { getClassId } from "./utils/class-id.js";
 
 const eventId = "ufc_new7";
 const classId = getClassId(eventId);
 
 // --------------------------- GOOGLE WALLET OBJECT ---------------------------
-export async function createEventPassObject(email) {
+export function createEventPassObject(email) {
   const objectId = generateObjectId(email, eventId);
 
-  const eventObject = {
+  return {
     id: objectId,
     classId,
     smartTapRedemptionValue: objectId,
@@ -96,15 +94,4 @@ export async function createEventPassObject(email) {
       },
     ],
   };
-
-  const claims = {
-    iss: getCredentials().client_email,
-    aud: "google",
-    origins: [],
-    typ: "savetowallet",
-    payload: { eventTicketObjects: [eventObject] },
-  };
-
-  const token = createJWT(claims);
-  return `https://pay.google.com/gp/v/save/${token}`;
 }
