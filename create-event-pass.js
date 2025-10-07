@@ -5,7 +5,7 @@ import { getClassId } from "./utils/class-id.js";
 
 const baseUrl = process.env.GOOGLE_WALLET_API_URL;
 
-const eventId = "ufc_new7";
+const eventId = "ufc_new10";
 
 const classId = getClassId(eventId);
 
@@ -17,7 +17,6 @@ export async function createEventPassClass() {
   const ticketClass = {
     id: classId,
     issuerName: "Xtraseats demo demo",
-    // reviewStatus: "DRAFT",
     reviewStatus: "UNDER_REVIEW",
     countryCode: "US",
     eventName: {
@@ -30,9 +29,7 @@ export async function createEventPassClass() {
     logo: {
       sourceUri: {
         uri: "https://cdn.prod.website-files.com/680fc4f52456754b207ae1fd/68400704605f8cfaecdcc4b5_icon-xtraseats%201x.png",
-      },
-      contentDescription: {
-        defaultValue: { language: "en-US", value: "Logo Xtra" },
+        description: "Logo Xtra",
       },
     },
     wideLogo: {
@@ -47,56 +44,38 @@ export async function createEventPassClass() {
       name: {
         defaultValue: {
           language: "en-US",
-          value: "Venue",
+          value: "Mechoopda Event Center",
         },
       },
       address: {
         defaultValue: {
           language: "en-US",
-          value: "Mechoopda Event Center 129850",
+          value: "New York, US 1234",
         },
       },
     },
     dateTime: {
-      doorsOpen: "2026-07-23T08:30:00Z",
-      start: "2026-07-23T12:00:00Z",
-      end: "2026-07-25T12:15:00Z",
-      customDoorsOpenLabel: {
-        defaultValue: {
-          language: "en-US",
-          value: "$Doors_Open@",
-        },
-      },
+      doorsOpen: "2025-08-03T09:00:00Z",
+      start: "2025-08-03T09:30:00Z",
+      end: "2025-08-03T18:00:00Z",
     },
-    confirmationCodeLabel: "CONFIRMATION_CODE",
     seatLabel: "SEAT",
-    rowLabel: "ROW",
-    sectionLabel: "SECTION",
-    gateLabel: "GATE",
     allowMultipleUsersPerObject: true,
     enableSmartTap: true,
     hexBackgroundColor: "#F0F6FF",
-    // heroImage: {
-    //   sourceUri: {
-    //     uri: "https://media.istockphoto.com/id/1317323736/photo/a-view-up-into-the-trees-direction-sky.jpg?s=612x612&w=0&k=20&c=i4HYO7xhao7CkGy7Zc_8XSNX_iqG0vAwNsrH1ERmw2Q=",
-    //   },
-    //   contentDescription: {
-    //     defaultValue: { language: "en-US", value: "Hero hero" },
-    //   },
-    // },
     textModulesData: [
       {
         id: "event_details",
         header: "Event Details",
-        body: "Join the chess event and track your points.",
+        body: "Some other details of the event",
       },
     ],
     linksModuleData: {
       uris: [
         {
-          id: "dashboard_link",
-          uri: "https://stage-dashboard.xtraseats.com/orders/286/details",
-          description: "View Your Order",
+          id: "event_link",
+          uri: "https://checkout.xtraseats.com/events/fight-sports-08d7",
+          description: "Buy tickets",
         },
       ],
     },
@@ -105,15 +84,23 @@ export async function createEventPassClass() {
         id: "event_banner",
         mainImage: {
           sourceUri: {
-            uri: "https://cdn.pixabay.com/photo/2017/11/14/00/28/wormwood-some-competition-2947198_1280.jpg",
-            description: "This is your main image",
-          },
-          contentDescription: {
-            defaultValue: { language: "en-US", value: "Event Banner" },
+            uri: "https://xtraseats-files.s3.amazonaws.com/events/01JXZ3A308G267M9MEAFW59MWE.png",
+            description: "Event Banner",
           },
         },
       },
     ],
+    appLinkData: {
+      webAppLinkInfo: {
+        appTarget: {
+          targetUri: {
+            id: "app_url",
+            uri: "https://xtraseats.com/",
+            description: "Ticketing platform website",
+          },
+        },
+      },
+    },
   };
 
   try {
