@@ -1,7 +1,8 @@
 import { generateObjectId } from "./utils/generate-object-id.js";
 import { getClassId } from "./utils/class-id.js";
+import { getEventId } from "./utils/event-id.js";
 
-const eventId = "ufc_new10";
+const eventId = getEventId();
 const classId = getClassId(eventId);
 
 // --------------------------- GOOGLE WALLET OBJECT ---------------------------
@@ -16,7 +17,7 @@ export function createEventPassObject(email) {
     hexBackgroundColor: "#F0F6FF",
     ticketHolderName: "Bunyod Lutfulloev",
     faceValue: {
-      micros: "1283990000",
+      micros: "924800000", // $1 === 1,000,000 micros
       currencyCode: "USD",
     },
     barcode: {
@@ -28,9 +29,13 @@ export function createEventPassObject(email) {
       seat: {
         defaultValue: {
           language: "en-us",
-          value: "VIP Seat, Table 23, Seat 7",
+          value: "Multiple seats",
         },
       },
+    },
+
+    reservationInfo: {
+      confirmationCode: "286",
     },
 
     textModulesData: [
@@ -39,31 +44,21 @@ export function createEventPassObject(email) {
         body: "$300",
         id: "myfield1",
       },
-      // {
-      //   header: "Label 2",
-      //   body: "Some info 2",
-      //   id: "myfield2",
-      // },
-      // {
-      //   header: "Label 3",
-      //   body: "Some info 3",
-      //   id: "myfield3",
-      // },
-      // {
-      //   header: "Label 4",
-      //   body: "Some info 4",
-      //   id: "myfield4",
-      // },
-      // {
-      //   header: "Label 5",
-      //   body: "Some info 5",
-      //   id: "myfield5",
-      // },
-      // {
-      //   header: "Label 6",
-      //   body: "Some info 6",
-      //   id: "myfield6",
-      // },
+      {
+        header: "VIP Seat, Table 23, Seat 6",
+        body: "$300",
+        id: "myfield2",
+      },
+      {
+        header: "VIP Seat, Table 23, Seat 5",
+        body: "$300",
+        id: "myfield3",
+      },
+      {
+        header: "Service Fee",
+        body: "$24.80",
+        id: "serviceFee",
+      },
     ],
   };
 }
