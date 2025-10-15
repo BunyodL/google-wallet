@@ -16,10 +16,6 @@ export function createEventPassObject(email) {
     state: "ACTIVE",
     hexBackgroundColor: "#F0F6FF",
     ticketHolderName: "Bunyod Lutfulloev",
-    faceValue: {
-      micros: "924800000", // $1 === 1,000,000 micros
-      currencyCode: "USD",
-    },
     barcode: {
       type: "QR_CODE",
       value: "https://stage-dashboard.xtraseats.com/orders/286/details",
@@ -55,9 +51,9 @@ export function createEventPassObject(email) {
         id: "myfield3",
       },
       {
-        header: "Service Fee",
-        body: "$24.80",
-        id: "serviceFee",
+        header: "Tickets amount",
+        body: "$924.80",
+        id: "total",
       },
     ],
   };
