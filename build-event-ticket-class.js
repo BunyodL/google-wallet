@@ -45,10 +45,6 @@ export const buildEventTicketClass = () => {
         },
       },
     },
-    dateTime: {
-      doorsOpen: "2025-08-03T09:00:00Z",
-      start: "2025-08-03T09:30:00Z",
-    },
     seatLabel: "SEAT",
     allowMultipleUsersPerObject: true,
     enableSmartTap: true,
@@ -57,6 +53,24 @@ export const buildEventTicketClass = () => {
       {
         latitude: 38.5613824,
         longitude: 68.7865856,
+      },
+    ],
+
+    textModulesData: [
+      {
+        id: "event_date",
+        header: "Event date",
+        body: "Nov 22, 2025",
+      },
+      {
+        id: "event_start_time",
+        header: "Event start time",
+        body: "Nov 22, 2025 at 12:00 PM | GMT-3",
+      },
+      {
+        id: "doors_open",
+        header: "Doors open",
+        body: "12:00 PM",
       },
     ],
 
@@ -83,8 +97,7 @@ export const buildEventTicketClass = () => {
                 firstValue: {
                   fields: [
                     {
-                      fieldPath: "class.dateTime.start",
-                      dateFormat: "DATE_YEAR",
+                      fieldPath: "class.textModulesData['event_date']",
                     },
                   ],
                 },
@@ -93,8 +106,7 @@ export const buildEventTicketClass = () => {
                 firstValue: {
                   fields: [
                     {
-                      fieldPath: "class.dateTime.doorsOpen",
-                      dateFormat: "TIME_ONLY",
+                      fieldPath: "class.textModulesData['doors_open']",
                     },
                   ],
                 },
